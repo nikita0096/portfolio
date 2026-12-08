@@ -1,0 +1,1433 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// --- Content (rendered statically at build time for SEO) ---
+
+const jobs = [
+	{
+		years: 'apr 2025 — now',
+		co: 'DigitalVertex Enterprises',
+		role: 'Full Stack Engineer · Atlanta, GA · remote',
+		note: 'Built an AI-powered CRM across UI, APIs, and MongoDB: a real-time AI assistant, 10+ third-party integrations, and tenant-aware configuration for 21 business types. Shipped an automated data migration with zero downtime and cut Contact page load time by 45%.',
+		stack: ['TypeScript', 'Next.js', 'Socket.IO', 'REST APIs', 'MongoDB', 'AI integrations', 'Playwright'],
+	},
+	{
+		years: 'jun 2023 — feb 2025',
+		co: 'A-Fix Inc.',
+		role: 'Frontend Engineer · Seattle, WA · remote',
+		note: 'Internal CRM for daily operations. Simplified record creation, improved search and navigation, built reusable auto-save, improved the mobile experience and optimized i18n architecture.',
+		stack: ['React', 'Next.js', 'TypeScript', 'Redux', 'PostgreSQL', 'i18n', 'Responsive UI'],
+	},
+	{
+		years: 'sep 2019 — jan 2023',
+		co: 'Ocean Estate',
+		role: 'Founder & Operations Lead · Kharkiv, UA',
+		note: 'Built and ran end-to-end operations for a real estate business. Designed CRM workflows for listings, clients and the sales pipeline; led the website and user flows; automated repetitive processes using analytics and business metrics.',
+		stack: ['CRM workflows', 'CMS', 'Analytics', 'Automation', 'Cross-team lead'],
+	},
+];
+
+const stages = [
+	{ name: 'discover', desc: 'keep contact notes safe between calls', live: 'scoping', msg: 'sales → pm: I lost my notes switching contacts', time: '09:01AM' },
+	{ name: 'design', desc: 'save after typing pauses; show save status', live: 'designing', msg: 'pm ↔ dev: auto-save, with a clear saved indicator', time: '10:15AM' },
+	{ name: 'backend', desc: 'persist notes; reject outdated edits', live: 'building', msg: 'dev → team: version checks prevent overwritten notes', time: '11:30AM' },
+	{ name: 'interface', desc: 'add saving, saved, and retry states', live: 'connecting', msg: 'dev → design: keep the draft if a save fails', time: '01:20PM' },
+	{ name: 'verify', desc: 'test refresh, lost connection, and two tabs', live: 'testing', msg: 'qa → dev: retry keeps the draft; conflicts are flagged', time: '02:45PM' },
+	{ name: 'release', desc: 'roll out auto-save to the sales team', live: 'deploying', msg: 'dev → sales: contact notes now save as you type', time: '04:10PM' },
+	{ name: 'observe', desc: 'check failed saves and team feedback', live: 'monitoring', msg: 'sales → team: my notes are there when I return', time: '05:01PM' },
+];
+
+const stackData = [
+	{ name: 'JavaScript', cat: 'languages' }, { name: 'TypeScript', cat: 'languages' }, { name: 'SQL', cat: 'languages' },
+	{ name: 'React', cat: 'ui & frameworks' }, { name: 'Next.js', cat: 'ui & frameworks' }, { name: 'HTML', cat: 'ui & frameworks' }, { name: 'CSS', cat: 'ui & frameworks' }, { name: 'Tailwind CSS', cat: 'ui & frameworks' },{ name: 'Astro', cat: 'ui & frameworks' }, { name: 'Material UI', cat: 'ui & frameworks' },
+	{ name: 'Node.js', cat: 'backend & services' }, { name: 'Zod', cat: 'backend & services' }, { name: 'Supabase', cat: 'backend & services' }, { name: 'Stripe', cat: 'backend & services' },
+	{ name: 'REST APIs', cat: 'apis & realtime' }, { name: 'Socket.IO', cat: 'apis & realtime' }, { name: 'WebSockets', cat: 'apis & realtime' },
+	{ name: 'Redux Toolkit', cat: 'state & data' }, { name: 'Zustand', cat: 'state & data' }, { name: 'React Context', cat: 'state & data' }, { name: 'TanStack Query', cat: 'state & data' }, { name: 'SWR', cat: 'state & data' }, { name: 'PostgreSQL', cat: 'state & data' }, { name: 'MongoDB', cat: 'state & data' },
+	{ name: 'Git', cat: 'tools' }, { name: 'GitHub Actions', cat: 'tools' }, { name: 'Docker', cat: 'tools' }, { name: 'Cloudflare', cat: 'tools' }, { name: 'Vercel', cat: 'tools' }, { name: 'Webpack', cat: 'tools' }, { name: 'Vite', cat: 'tools' }, { name: 'CI/CD', cat: 'tools' },
+	{ name: 'Sentry', cat: 'testing & observability' }, { name: 'Jest', cat: 'testing & observability' }, { name: 'React Testing Library', cat: 'testing & observability' }, { name: 'Playwright', cat: 'testing & observability' },
+	{ name: 'Core Web Vitals', cat: 'performance' }, { name: 'React Profiler', cat: 'performance' }, { name: 'WCAG', cat: 'accessibility' },
+	{ name: 'Claude Code', cat: 'ai tools' }, { name: 'Codex', cat: 'ai tools' }, { name: 'Cursor', cat: 'ai tools' }
+];
+
+const categories = [...new Set(stackData.map((x) => x.cat))].map((cat, k) => ({
+	cat,
+	no: String(k + 1).padStart(2, '0'),
+	items: stackData.filter((x) => x.cat === cat).map((x) => x.name),
+}));
+
+const cookbookStack = ['Next.js', 'OAuth', 'PostgreSQL', 'Cloudflare Stream', 'Cloud storage', 'AI translation · DeepL', 'Admin CMS', 'Supabase · Auth & RLS', 'Stripe', 'TanStack Query', 'Sentry', 'Jest', 'GitHub Actions'];
+
+const email = 'mykyta.zubov.dev@gmail.com';
+const social = [
+	{ label: 'email', href: `mailto:${email}` },
+	{ label: 'github', href: 'https://github.com/nikita0096' },
+	{ label: 'linkedin', href: 'https://www.linkedin.com/in/mykyta-zubov-a27552393/' },
+];
+---
+
+<Layout>
+	<div class="page">
+		<!-- First screen: announcement + header + hero, sized to fit one viewport -->
+		<div class="top">
+
+		<!-- Header (desktop) -->
+		<header class="hd hd--desktop">
+			<nav class="hd__nav">
+				<a href="#batches">experience</a><a href="#stack">stack</a><a href="#work">work</a>
+			</nav>
+			<a href="#top" class="hd__brand">mykyta zubov</a>
+			<nav class="hd__nav hd__nav--right">
+				<a href="#cv" class="js-open-cv">cv.pdf</a><a href="#contact">contact</a>
+			</nav>
+		</header>
+
+		<!-- Header (compact) -->
+		<header class="hd hd--compact">
+			<div class="hd__row">
+				<a href="#top" class="hd__brand hd__brand--sm">mykyta zubov</a>
+				<a href="#cv" class="hd__cv-btn js-open-cv">cv.pdf</a>
+			</div>
+			<nav class="hd__nav hd__nav--compact">
+				<a href="#batches">experience</a><a href="#stack">stack</a><a href="#work">work</a><a href="#contact">contact</a>
+			</nav>
+		</header>
+
+		<!-- Hero -->
+		<section id="top" class="hero">
+			<div class="hero__intro">
+				<div class="eyebrow hero__role">full stack engineer — seattle, wa</div>
+				<h1 class="hero__title">complex workflows. complete solutions.</h1>
+				<p class="hero__lead">
+					I'm a full stack software engineer with 3+ years building B2B SaaS and AI-powered CRM products. I work across React and Next.js interfaces, TypeScript APIs, real-time systems, and PostgreSQL and MongoDB data — delivering integrations, migrations, and tested production workflows end to end.
+				</p>
+				<div class="hero__cta">
+					<a href="#batches" class="btn btn--solid">experience</a>
+					<a href="#contact" class="btn btn--ghost">get in touch</a>
+				</div>
+			</div>
+
+			<!-- Pipeline visualization -->
+			<div class="pipe" id="pipe">
+				<div class="pipe__head"><span class="pipe__dot"></span>end-to-end delivery — example</div>
+				<div class="pipe__task">
+					<span class="eyebrow eyebrow--muted">feature brief</span>
+					<span class="pipe__task-name">Auto-save contact notes</span>
+				</div>
+				<div class="pipe__rail">
+					<div class="pipe__rail-bg"></div>
+					<div class="pipe__rail-fill" id="pipeFill"></div>
+					<div class="pipe__packet" id="pipePacket"></div>
+					{
+						stages.map((st, k) => (
+							<div class="stage" data-stage={k} data-live={st.live} data-msg={st.msg} data-time={st.time}>
+								<span class="stage__dot" />
+								<span class="stage__no">{String(k + 1).padStart(2, '0')}</span>
+								<span class="stage__body">
+									<span class="stage__name">{st.name}</span>
+									<span class="stage__desc">{st.desc}</span>
+								</span>
+								<span class="stage__status" />
+							</div>
+						))
+					}
+				</div>
+				<div class="pipe__log">
+					<span class="eyebrow eyebrow--muted">communication log</span>
+					<div id="pipeLog"></div>
+				</div>
+			</div>
+		</section>
+		</div>
+		<!-- /top -->
+
+		<!-- Stack -->
+		<section id="stack" class="stack">
+			<div class="sec-head">
+				<div class="sec-head__titles">
+					<span class="eyebrow">ingredients</span>
+					<h2 class="sec-title">the stack</h2>
+				</div>
+			</div>
+			<div class="stack__list">
+				{
+					categories.map((g, k) => (
+						<div class="stack__row" style={`--i:${k}`}>
+							<span class="stack__cat">
+								{g.no} — {g.cat}
+							</span>
+							<div class="stack__items">
+								{g.items.map((name) => (
+									<span class="stack__item">{name}</span>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Experience carousel -->
+		<section id="batches" class="batches" data-count={jobs.length}>
+			<div class="sec-head">
+				<div class="sec-head__titles">
+					<span class="eyebrow">2019 — now</span>
+					<h2 class="sec-title">experience</h2>
+				</div>
+				<div class="batches__ctrl">
+					<span class="batches__counter" id="batchCounter">01 / {String(jobs.length).padStart(2, '0')}</span>
+					<div class="batches__btns">
+						<button class="nav-btn js-prev" aria-label="Previous">←</button>
+						<button class="nav-btn js-next" aria-label="Next">→</button>
+					</div>
+				</div>
+			</div>
+			<div class="batches__view">
+				<span class="batches__hint" aria-hidden="true">
+					<span class="batches__hint-play">tap to pause</span>
+					<span class="batches__hint-paused">paused — tap to resume</span>
+				</span>
+				<div class="batches__track" id="batchTrack">
+					{
+						jobs.map((j, k) => (
+							<article class="slide" data-slide={k}>
+								<div class="slide__head">
+									<span class="eyebrow">
+										no. {String(k + 1).padStart(2, '0')} — {j.years}
+									</span>
+									<span class="slide__co">{j.co}</span>
+									<span class="slide__role">{j.role}</span>
+								</div>
+								<div class="slide__body">
+									<p class="slide__note">{j.note}</p>
+									<div class="slide__stack">
+										<span class="eyebrow eyebrow--muted">stack used</span>
+										<div class="chips">
+											{j.stack.map((c, ci) => (
+												<span class="chip" style={`--ci:${ci}`}>{c}</span>
+											))}
+										</div>
+									</div>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
+			<div class="batches__tabs" id="batchTabs">
+				{
+					jobs.map((j, k) => (
+						<button class="tab" data-tab={k} aria-label={`Show ${j.co}`}>
+							<span class="tab__bar">
+								<span class="tab__fill" />
+							</span>
+							<span class="tab__label">{j.co}</span>
+						</button>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Selected work -->
+		<section id="work" class="work">
+			<div class="sec-head sec-head--baseline">
+				<h2 class="sec-title">selected work</h2>
+				<span class="eyebrow">01 released · 01 in progress</span>
+			</div>
+			<div class="work__grid">
+				<a href="https://thecookbookys.com/en" target="_blank" rel="noopener" class="work-card">
+					<div class="work-card__panel">
+						<div class="work-card__meta">
+							<span class="eyebrow eyebrow--muted eyebrow--xs">thecookbookys.com · en / ua</span>
+							<div class="work-card__desc">
+								<span class="work-card__name">personal recipe book</span>
+								<span class="work-card__text">
+									An author's baking platform: browse recipes, save favorites and unlock premium ones with
+									step-by-step video. Content is managed through a custom admin CMS.
+								</span>
+							</div>
+							<span class="work-card__tag">browse recipes</span>
+						</div>
+						<div class="work-card__built">
+							<span class="eyebrow eyebrow--muted eyebrow--xs">built with</span>
+							{
+								cookbookStack.map((s, i) => (
+									<div class="built-row">
+										<span class="built-row__no">{String(i + 1).padStart(2, '0')}</span>
+										<span class="built-row__name">{s}</span>
+									</div>
+								))
+							}
+						</div>
+					</div>
+					<div class="work-card__foot">
+						<span>no. 01</span><span>live ↗</span>
+					</div>
+					<div class="work-card__title">The CookBook by YS</div>
+				</a>
+
+				<div class="work-next">
+					<div class="work-next__box">
+						<span class="work-next__badge"><span class="work-next__blink" id="workBlink"></span>in progress</span>
+						<span class="work-next__name">next batch</span>
+						<span class="work-next__text">Something new is being composed. Label printed on release.</span>
+					</div>
+					<div class="work-card__foot"><span>no. 02</span><span>2026 —</span></div>
+					<div class="work-card__title work-card__title--muted">Future project</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section id="contact" class="contact">
+			<h4 class="eyebrow">Get in touch</h4>
+			<div class="contact__social">
+				{social.map((s) => (
+					<a href={s.href} target="_blank" rel="noopener">
+						{s.label}
+					</a>
+				))}
+				<a href="#cv" class="hd__cv-btn js-open-cv">cv.pdf</a>
+			</div>
+		</section>
+
+		<footer class="footer"><span>© 2026 mykyta zubov</span></footer>
+
+		<!-- CV modal (PDF loaded lazily, on demand) -->
+		<div class="cv" id="cvModal" hidden>
+			<div class="cv__backdrop js-close-cv"></div>
+			<div class="cv__dialog" role="dialog" aria-modal="true" aria-label="Resume — Mykyta Zubov">
+				<div class="cv__bar">
+					<span>resume — mykyta zubov</span>
+					<button class="cv__close js-close-cv" aria-label="Close">✕</button>
+				</div>
+				<div class="cv__body" id="cvBody">
+					<!-- iframe injected here on first open -->
+				</div>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.page {
+		min-height: 100vh;
+	}
+
+	.eyebrow {
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.eyebrow--muted {
+		color: var(--muted);
+		font-size: 10px;
+	}
+	.eyebrow--xs {
+		font-size: 9px;
+	}
+	h4.eyebrow{
+		font-size: 17px;
+	}
+
+	/* Header */
+	.hd {
+		border-bottom: 0.5px solid var(--line);
+	}
+	.hd--desktop {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 24px;
+		padding: 22px clamp(20px, 4vw, 56px);
+	}
+	.hd--compact {
+		display: none;
+	}
+	.hd__nav {
+		display: flex;
+		gap: 28px;
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.hd__nav--right {
+		justify-content: flex-end;
+	}
+	.hd__brand {
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: 22px;
+		letter-spacing: 0.32em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		text-align: center;
+	}
+	.hd__row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		padding: 16px 20px;
+	}
+	.hd__brand--sm {
+		font-size: 17px;
+		letter-spacing: 0.22em;
+	}
+	.hd__cv-btn {
+		border: 0.5px solid var(--ink);
+		padding: 9px 14px;
+		font-size: 10px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+	.hd__nav--compact {
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 20px;
+		border-top: 0.5px solid var(--line-soft);
+		font-size: 10px;
+	}
+
+	@media (max-width: 759px) {
+		.hd--desktop {
+			display: none;
+		}
+		.hd--compact {
+			display: block;
+		}
+	}
+
+	/* Hero */
+	.hero {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+		gap: 0.5px;
+		background: var(--line);
+		border-bottom: 0.5px solid var(--line);
+	}
+	.hero__intro {
+		padding: clamp(40px, 7vw, 96px) clamp(20px, 4vw, 56px);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: clamp(28px, 5vw, 48px);
+		background: var(--bg);
+	}
+	.hero__role {
+		color: var(--accent);
+		font-weight: 500;
+	}
+	.hero__title {
+		margin: 0;
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(44px, 7vw, 96px);
+		line-height: 0.95;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	.hero__lead {
+		margin: 0;
+		max-width: 44ch;
+		text-wrap: pretty;
+	}
+	.hero__cta {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		white-space: nowrap;
+		font-size: 11px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		transition: background 0.2s ease, color 0.2s ease;
+	}
+	.btn--solid {
+		background: var(--ink);
+		color: var(--bg);
+		padding: 14px 26px;
+	}
+	.btn--solid:hover {
+		background: #3a3835;
+		color: var(--bg);
+	}
+	.btn--ghost {
+		border: 0.5px solid var(--ink);
+		padding: 13px 26px;
+	}
+	.btn--ghost:hover {
+		background: var(--ink);
+		color: var(--bg);
+	}
+
+	/* First screen: fit announcement + header + hero into one viewport (desktop) */
+	@media (min-width: 760px) {
+		.top {
+			min-height: 100svh;
+			display: flex;
+			flex-direction: column;
+		}
+		.hero {
+			flex: 1 1 auto;
+			min-height: 0;
+		}
+		.hero__intro {
+			justify-content: center;
+			gap: clamp(18px, 3vh, 36px);
+			padding-block: clamp(24px, 4vh, 64px);
+		}
+		.hero__title {
+			font-size: clamp(40px, 5.2vw, 72px);
+		}
+		.pipe {
+			min-height: 0;
+			gap: clamp(14px, 2.2vh, 24px);
+			padding-block: clamp(20px, 3vh, 40px);
+		}
+		.pipe__rail {
+			min-height: 0;
+		}
+	}
+
+	/* Pipeline */
+	.pipe {
+		position: relative;
+		background: var(--panel);
+		padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px);
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		min-height: 560px;
+		overflow: hidden;
+	}
+	.pipe__head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 10px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted-2);
+	}
+	.pipe__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--ink);
+		animation: pulseDot 1.6s ease-in-out infinite;
+	}
+	.pipe__task {
+		display: grid;
+		gap: 6px;
+		border-bottom: 0.5px solid var(--line);
+		padding-bottom: 18px;
+	}
+	.pipe__task-name {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(22px, 2.2vw, 30px);
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+	.pipe__rail {
+		position: relative;
+		flex: 1;
+		display: grid;
+		grid-template-rows: repeat(7, minmax(0, 1fr));
+		min-height: 340px;
+	}
+	.pipe__rail-bg {
+		position: absolute;
+		left: 6px;
+		top: calc(100% / 14);
+		bottom: calc(100% / 14);
+		width: 0.5px;
+		background: rgba(26, 25, 24, 0.3);
+	}
+	.pipe__rail-fill {
+		position: absolute;
+		left: 6px;
+		top: calc(100% / 14);
+		width: 0.5px;
+		height: 0%;
+		background: var(--ink);
+		transition: height 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+	}
+	.pipe__packet {
+		position: absolute;
+		left: 0;
+		width: 13px;
+		height: 13px;
+		margin-top: -6.5px;
+		top: 7%;
+		border-radius: 50%;
+		background: var(--ink);
+		box-shadow: 0 0 0 4px rgba(26, 25, 24, 0.12);
+		transition: top 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+		z-index: 2;
+	}
+	.stage {
+		display: grid;
+		grid-template-columns: 13px 30px minmax(0, 1fr) auto;
+		gap: 10px;
+		align-items: center;
+		opacity: 0.38;
+		transition: opacity 0.5s ease;
+	}
+	.stage__dot {
+		width: 13px;
+		height: 13px;
+		border-radius: 50%;
+		border: 0.5px solid var(--ink);
+		background: transparent;
+		transition: background 0.5s ease;
+	}
+	.stage__no {
+		font-size: 10px;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+	}
+	.stage__body {
+		display: grid;
+		gap: 2px;
+		min-width: 0;
+	}
+	.stage__name {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(17px, 1.6vw, 22px);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+	.stage__desc {
+		font-size: 11px;
+		color: var(--muted-2);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.stage__status {
+		font-size: 9px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.stage.is-done {
+		opacity: 0.7;
+	}
+	.stage.is-done .stage__dot {
+		background: var(--ink);
+	}
+	.stage.is-active {
+		opacity: 1;
+	}
+	.stage.is-active .stage__dot {
+		background: var(--card);
+	}
+	.pipe__log {
+		background: var(--card);
+		border: 0.5px solid var(--line);
+		padding: 14px 16px;
+		display: grid;
+		gap: 6px;
+		font-size: 0.7em;
+		text-overflow: fade;
+
+	}
+	.pipe__log #pipeLog {
+		display: grid;
+		gap: 6px;
+		/* Reserve space for the full 3 lines so the log never resizes as messages
+		   accumulate; bottom-anchor them so new lines fill upward, not push down. */
+		align-content: end;
+		min-height: calc(3 * 1.6em + 2 * 6px);
+	}
+
+	.log-line {
+		display: flex;
+		gap: 10px;
+		flex-direction: row;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: fade;
+		opacity: 0.5;
+	}
+	.log-line:last-child {
+		opacity: 1;
+	}
+	.log-line span {
+		color: var(--muted);
+	}
+
+	@media (max-width: 559px) {
+		.pipe {
+			min-height: 0;
+		}
+	}
+
+	/* Section head */
+	.sec-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin-bottom: 40px;
+	}
+	.sec-head--baseline {
+		align-items: baseline;
+	}
+	.sec-head__titles {
+		display: grid;
+		gap: 10px;
+	}
+	.sec-title {
+		margin: 0;
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(28px, 3.4vw, 44px);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	/* Stack */
+	.stack {
+		padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px);
+		border-bottom: 0.5px solid var(--line);
+	}
+	.stack__list {
+		border-top: 0.5px solid var(--line);
+	}
+	.stack__row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 24px;
+		padding: 18px 0;
+		border-bottom: 0.5px solid var(--line);
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: calc(var(--i) * 0.08s);
+	}
+	.stack.is-seen .stack__row {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	.stack__cat {
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+		padding-top: 3px;
+		flex: 0 0 200px;
+	}
+	.stack__items {
+		flex: 1 1 300px;
+		min-width: 0;
+		display: flex;
+		flex-wrap: wrap;
+		row-gap: 10px;
+		margin-left: -16.5px;
+	}
+	.stack__item {
+		white-space: nowrap;
+		padding: 0 16px;
+		border-left: 0.5px solid rgba(26, 25, 24, 0.35);
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: 20px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+	@media (max-width: 559px) {
+		.stack__items {
+			margin-left: -12.5px;
+		}
+		.stack__item {
+			padding: 0 12px;
+			font-size: 17px;
+		}
+	}
+
+	/* Experience */
+	.batches {
+		padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px);
+		border-bottom: 0.5px solid var(--line);
+	}
+	.batches__ctrl {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+	}
+	.batches__counter {
+		font-size: 12px;
+		letter-spacing: 0.1em;
+	}
+	.batches__btns {
+		display: flex;
+		gap: 8px;
+	}
+	.nav-btn {
+		width: 44px;
+		height: 44px;
+		border: 0.5px solid rgba(26, 25, 24, 0.45);
+		background: transparent;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 16px;
+		color: var(--ink);
+		transition: background 0.2s ease, color 0.2s ease;
+	}
+	.nav-btn:hover {
+		background: var(--ink);
+		color: var(--bg);
+	}
+	.batches__view {
+		position: relative;
+		overflow: hidden;
+		border-top: 0.5px solid var(--line);
+		border-bottom: 0.5px solid var(--line);
+	}
+	/* Tap-to-pause hint: only meaningful on touch (no hover), hidden elsewhere. */
+	.batches__hint {
+		display: none;
+	}
+	.batches__hint-paused {
+		display: none;
+	}
+	.batches.is-paused .batches__hint-play {
+		display: none;
+	}
+	.batches.is-paused .batches__hint-paused {
+		display: inline;
+	}
+	@media (hover: none) {
+		.batches__hint {
+			position: absolute;
+			top: 10px;
+			right: 12px;
+			z-index: 2;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 9px;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--muted);
+			pointer-events: none;
+		}
+		.batches.is-paused .batches__hint {
+			color: var(--ink);
+		}
+	}
+	.batches__track {
+		display: flex;
+		transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+	}
+	.slide {
+		flex: 0 0 100%;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		gap: 32px 56px;
+		padding: clamp(28px, 4vw, 52px) 0;
+	}
+	.slide__head {
+		display: grid;
+		gap: 14px;
+		align-content: start;
+	}
+	.slide__co {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(40px, 6vw, 84px);
+		line-height: 0.95;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+	.slide__role {
+		font-size: 13px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	.slide__body {
+		display: grid;
+		gap: 24px;
+		align-content: start;
+	}
+	.slide__note {
+		margin: 0;
+		font-size: 15px;
+		max-width: 46ch;
+		text-wrap: pretty;
+	}
+	.slide__stack {
+		display: grid;
+		gap: 10px;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.chip {
+		border: 0.5px solid rgba(26, 25, 24, 0.4);
+		padding: 7px 14px;
+		font-size: 11px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		/* Resting state hidden; chips reveal only once their slide is active. */
+		opacity: 0;
+		transform: translate(22px, 16px);
+	}
+	/* Chips fly in from the bottom-right corner toward the left, one after another. */
+	.slide.is-active .chip {
+		animation: chipIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+		animation-delay: calc(var(--ci) * 0.07s);
+	}
+	@keyframes chipIn {
+		from {
+			opacity: 0;
+			transform: translate(22px, 16px);
+		}
+		to {
+			opacity: 1;
+			transform: translate(0, 0);
+		}
+	}
+	.batches__tabs {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+		margin-top: 20px;
+	}
+	.tab {
+		display: grid;
+		gap: 10px;
+		text-align: left;
+		background: transparent;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		font-family: inherit;
+		color: var(--ink);
+	}
+	.tab__bar {
+		display: block;
+		height: 1px;
+		background: var(--line-soft);
+		position: relative;
+		overflow: hidden;
+	}
+	.tab__fill {
+		position: absolute;
+		inset: 0;
+		background: var(--ink);
+		transform-origin: left;
+		/* scaleX is driven per-frame from JS (requestAnimationFrame); no CSS transition */
+		transform: scaleX(0);
+	}
+	.tab__label {
+		font-size: 10px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		opacity: 0.5;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.tab.is-active .tab__label {
+		opacity: 1;
+	}
+
+	/* Selected work */
+	.work {
+		padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px);
+		border-bottom: 0.5px solid var(--line);
+	}
+	.work__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+		gap: 32px 24px;
+		align-items: stretch;
+	}
+	.work-card {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.work-card:hover {
+		color: var(--ink);
+		opacity: 0.85;
+	}
+	.work-card__panel {
+		flex: 1;
+		min-height: 300px;
+		border: 0.5px solid var(--line);
+		background: rgba(26, 25, 24, 0.2);
+		gap: 0.5px;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+	}
+	.work-card__meta {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 18px 18px 16px;
+		gap: 16px;
+		background: var(--card);
+	}
+	.work-card__desc {
+		display: grid;
+		gap: 8px;
+	}
+	.work-card__name {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(20px, 2.2vw, 28px);
+		line-height: 0.95;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+	}
+	.work-card__text {
+		font-size: 10px;
+		line-height: 1.5;
+		color: var(--muted-2);
+		text-wrap: pretty;
+	}
+	.work-card__tag {
+		align-self: flex-start;
+		border: 0.5px solid var(--ink);
+		padding: 5px 8px;
+		font-size: 9px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+	.work-card__built {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 16px 18px;
+		background: var(--bg);
+	}
+	.built-row {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		padding: 5px 0;
+	}
+	.built-row + .built-row {
+		border-top: 0.5px solid rgba(26, 25, 24, 0.2);
+	}
+	.built-row__no {
+		font-size: 9px;
+		color: var(--muted);
+		flex: none;
+	}
+	.built-row__name {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: 14px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		min-width: 0;
+	}
+	.work-card__foot {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 11px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+	.work-card__title {
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: 22px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		line-height: 1.1;
+	}
+	.work-card__title--muted {
+		color: var(--muted);
+	}
+	.work-next {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.work-next__box {
+		flex: 1;
+		min-height: 300px;
+		border: 0.5px dashed rgba(26, 25, 24, 0.35);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		padding: 24px;
+		text-align: center;
+	}
+	.work-next__badge {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 10px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.work-next__blink {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--ink);
+		opacity: 1;
+		transition: opacity 0.6s ease;
+	}
+	.work-next__name {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(28px, 3vw, 40px);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+	.work-next__text {
+		font-size: 12px;
+		color: var(--muted-2);
+		max-width: 30ch;
+	}
+
+	/* Contact */
+	.contact {
+		padding: clamp(64px, 10vw, 140px) clamp(20px, 4vw, 56px);
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 28px;
+		background: var(--ink);
+		color: var(--bg);
+	}
+	.contact .eyebrow {
+		color: var(--bg);
+	}
+	.contact__email {
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: clamp(34px, 6vw, 80px);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		line-height: 1;
+		color: var(--bg);
+		border-bottom: 0.5px solid rgba(243, 239, 231, 0.5);
+		padding-bottom: 8px;
+		word-break: break-word;
+	}
+	.contact__email:hover {
+		color: #b8b2a7;
+	}
+	.contact__social {
+		display: flex;
+		gap: 28px;
+		flex-wrap: wrap;
+		justify-content: center;
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.contact__social a {
+		padding: 9px 14px;
+		color: var(--bg);
+	}
+	.contact__social a:hover {
+		color: #b8b2a7;
+	}
+
+	.footer {
+		display: flex;
+		justify-content: center;
+		gap: 16px;
+		flex-wrap: wrap;
+		padding: 20px clamp(20px, 4vw, 56px);
+		font-size: 10px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	/* CV modal */
+	.cv {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(12px, 3vw, 40px);
+	}
+	.cv[hidden] {
+		display: none;
+	}
+	.cv__backdrop {
+		position: absolute;
+		inset: 0;
+		background: rgba(26, 25, 24, 0.55);
+		backdrop-filter: blur(4px);
+	}
+	.cv__dialog {
+		position: relative;
+		width: min(100%, 900px);
+		height: min(100%, 1100px);
+		background: var(--bg);
+		border: 0.5px solid rgba(26, 25, 24, 0.45);
+		display: flex;
+		flex-direction: column;
+	}
+	.cv__bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		padding: 12px 16px;
+		border-bottom: 0.5px solid var(--line);
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.cv__close {
+		background: transparent;
+		border: 0.5px solid rgba(26, 25, 24, 0.45);
+		width: 36px;
+		height: 36px;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 14px;
+		color: var(--ink);
+		transition: background 0.2s ease, color 0.2s ease;
+	}
+	.cv__close:hover {
+		background: var(--ink);
+		color: var(--bg);
+	}
+	.cv__body {
+		flex: 1;
+		display: flex;
+		background: var(--card);
+	}
+	.cv__body iframe {
+		flex: 1;
+		border: none;
+		background: var(--card);
+	}
+	.cv__loading {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 10px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+</style>
+
+<script>
+	// ---- Experience carousel ----
+	const batches = document.querySelector<HTMLElement>('.batches');
+	if (batches) {
+		const track = document.getElementById('batchTrack')!;
+		const counter = document.getElementById('batchCounter')!;
+		const slides = Array.from(track.querySelectorAll<HTMLElement>('.slide'));
+		const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
+		const total = Number(batches.dataset.count) || tabs.length;
+		const DURATION = 6000;
+		let i = 0;
+		let paused = false;
+		let progress = 0; // 0..1 elapsed within the current slide
+		let last = performance.now();
+		let chipTimer = 0; // holds the pending is-active timeout so we can cancel it
+		const SLIDE_MS = 500; // matches the .batches__track transform transition
+
+		// Set every tab's bar explicitly: past = full, future = empty (pale), active = progress.
+		const setFills = () => {
+			tabs.forEach((tab, k) => {
+				const fill = tab.querySelector<HTMLElement>('.tab__fill')!;
+				const scale = k < i ? 1 : k > i ? 0 : progress;
+				fill.style.transform = `scaleX(${scale})`;
+				tab.classList.toggle('is-active', k === i);
+				tab.classList.toggle('is-past', k < i);
+			});
+		};
+
+		const renderSlide = () => {
+			track.style.transform = `translate3d(-${i * 100}%,0,0)`;
+			counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+			// Re-trigger the chip fly-in, but only after the slide has finished sliding in —
+			// otherwise the chips animate while the slide is still travelling and it's over
+			// before the user sees it. Strip is-active immediately, then re-add once the
+			// track transition settles so the CSS animation restarts every visit.
+			slides.forEach((s) => s.classList.remove('is-active'));
+			clearTimeout(chipTimer);
+			chipTimer = window.setTimeout(() => slides[i]?.classList.add('is-active'), SLIDE_MS);
+			setFills();
+		};
+
+		const go = (n: number) => {
+			i = (n + total) % total;
+			progress = 0;
+			renderSlide();
+		};
+
+		// Single clock via rAF: one `progress` value drives both the active bar and the
+		// auto-advance, so the bar and the slide can never desync (no two bars moving,
+		// no stalled bar). Pausing simply stops advancing `progress`.
+		const tickFrame = (now: number) => {
+			const dt = Math.min(now - last, 100); // clamp jumps after the tab was backgrounded
+			last = now;
+			if (!paused) {
+				progress += dt / DURATION;
+				if (progress >= 1) {
+					go(i + 1);
+				} else {
+					tabs[i].querySelector<HTMLElement>('.tab__fill')!.style.transform = `scaleX(${progress})`;
+				}
+			}
+			requestAnimationFrame(tickFrame);
+		};
+
+		batches.querySelector('.js-prev')?.addEventListener('click', () => go(i - 1));
+		batches.querySelector('.js-next')?.addEventListener('click', () => go(i + 1));
+		tabs.forEach((tab, k) => tab.addEventListener('click', () => go(k)));
+
+		// Hover-to-pause only for real pointers. On touch, a tap fires an emulated
+		// mouseenter (pausing) with no matching mouseleave, which would freeze the
+		// carousel and stall auto-advance.
+		if (window.matchMedia('(hover: hover)').matches) {
+			batches.addEventListener('mouseenter', () => {
+				paused = true;
+			});
+			batches.addEventListener('mouseleave', () => {
+				paused = false;
+			});
+		} else {
+			// Touch has no hover, so give readers explicit control: tapping the slide
+			// area toggles pause (auto-advance stops so there's time to read the text).
+			// Arrows/tabs sit outside .batches__view, so they keep navigating as before.
+			const view = batches.querySelector<HTMLElement>('.batches__view');
+			view?.addEventListener('click', () => {
+				paused = !paused;
+				batches.classList.toggle('is-paused', paused);
+			});
+		}
+
+		renderSlide();
+		requestAnimationFrame(tickFrame);
+	}
+
+	// ---- Stack reveal on scroll ----
+	const stack = document.getElementById('stack');
+	if (stack) {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries[0].isIntersecting) {
+					stack.classList.add('is-seen');
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.2 },
+		);
+		io.observe(stack);
+	}
+
+	// ---- Pipeline visualization ----
+	const pipe = document.getElementById('pipe');
+	if (pipe) {
+		const stageEls = Array.from(pipe.querySelectorAll<HTMLElement>('.stage'));
+		const fill = document.getElementById('pipeFill')!;
+		const packet = document.getElementById('pipePacket')!;
+		const logEl = document.getElementById('pipeLog')!;
+		const n = stageEls.length;
+		let step = -1;
+		const log: { t: string; msg: string }[] = [];
+
+		const tick = () => {
+			step = (step + 1) % n;
+			stageEls.forEach((s, k) => {
+				s.classList.toggle('is-done', k < step);
+				s.classList.toggle('is-active', k === step);
+				const status = s.querySelector<HTMLElement>('.stage__status')!;
+				status.textContent = k < step ? 'done' : k === step ? s.dataset.live || '' : '';
+			});
+			fill.style.height = `calc(100% * ${step / n})`;
+			packet.style.top = `calc(100% * ${(step + 0.5) / n})`;
+
+			log.push({ t: stageEls[step].dataset.time || '', msg: stageEls[step].dataset.msg || '' });
+			while (log.length > 3) log.shift();
+			logEl.innerHTML = log
+				.map(
+					(l) =>
+						`<div class="log-line"><span>${l.t}</span><span style="margin-left: 5px;">${l.msg}</span></div>`,
+				)
+				.join('');
+		};
+
+		tick();
+		setInterval(tick, 2000);
+	}
+
+	// ---- "Next batch" blink ----
+	const blink = document.getElementById('workBlink');
+	if (blink) {
+		setInterval(() => {
+			blink.style.opacity = blink.style.opacity === '0.15' ? '1' : '0.15';
+		}, 900);
+	}
+
+	// ---- CV modal (PDF loaded lazily, on demand) ----
+	const modal = document.getElementById('cvModal');
+	if (modal) {
+		const body = document.getElementById('cvBody')!;
+		let loaded = false;
+
+		const open = (e: Event) => {
+			e.preventDefault();
+			if (!loaded) {
+				// Lazy on-demand: the PDF is only fetched the first time the button is clicked.
+				body.innerHTML = '<div class="cv__loading">loading cv…</div>';
+				const frame = document.createElement('iframe');
+				frame.title = 'CV — Mykyta Zubov';
+				// Inline styles: this iframe is created at runtime and doesn't receive
+				// Astro's scoped-style attribute, so the scoped .cv__body iframe rule
+				// wouldn't apply — set the sizing directly to fill the modal width.
+				frame.style.cssText = 'flex:1;width:100%;height:100%;border:none;background:#fbf9f4';
+				frame.src = '/cv.pdf#toolbar=0&navpanes=0&view=FitH';
+				frame.addEventListener('load', () => {
+					body.querySelector('.cv__loading')?.remove();
+				});
+				body.appendChild(frame);
+				loaded = true;
+			}
+			modal.hidden = false;
+			document.body.style.overflow = 'hidden';
+		};
+		const close = () => {
+			modal.hidden = true;
+			document.body.style.overflow = '';
+		};
+
+		document.querySelectorAll('.js-open-cv').forEach((el) => el.addEventListener('click', open));
+		modal.querySelectorAll('.js-close-cv').forEach((el) => el.addEventListener('click', close));
+		window.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !modal.hidden) close();
+		});
+	}
+</script>
